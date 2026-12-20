@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enciclopedia de Tecnología</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; color: #222; }
+    header, footer { background: #123b63; color: white; padding: 20px; border-radius: 8px; }
+    input { width: 100%; padding: 12px; margin: 20px 0; box-sizing: border-box; }
+    article { border: 1px solid #ccc; border-radius: 8px; padding: 16px; margin: 12px 0; }
+    h2 { color: #1769aa; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Enciclopedia de Tecnología</h1>
+    <p>Conceptos básicos sobre el mundo tecnológico.</p>
+  </header>
+
+  <main>
+    <label for="busqueda">Buscar un tema:</label>
+    <input id="busqueda" type="search" placeholder="Ejemplo: internet">
+
+    <section id="articulos">
+      <article>
+        <h2>Computación en la nube</h2>
+        <p>Permite usar recursos informáticos, como almacenamiento y servidores, a través de internet.</p>
+      </article>
+      <article>
+        <h2>Ciberseguridad</h2>
+        <p>Conjunto de prácticas para proteger sistemas, redes y datos frente a amenazas digitales.</p>
+      </article>
+      <article>
+        <h2>Inteligencia artificial</h2>
+        <p>Área de la informática que crea sistemas capaces de realizar tareas que normalmente requieren inteligencia humana.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>Proyecto escolar | Enciclopedia de Tecnología</p>
+  </footer>
+
+  <script>
+    const busqueda = document.querySelector("#busqueda");
+    const articulos = document.querySelectorAll("#articulos article");
+
+    busqueda.addEventListener("input", () => {
+      const texto = busqueda.value.toLowerCase();
+
+      articulos.forEach((articulo) => {
+        const coincide = articulo.textContent.toLowerCase().includes(texto);
+        articulo.hidden = !coincide;
+      });
+    });
+  </script>
+</body>
+</html>
